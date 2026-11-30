@@ -2,123 +2,69 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0f172a">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Prime Mode</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:#e2e8f0;font-family:Arial,sans-serif}
-header{background:#0f172a;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b}
-.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900;letter-spacing:1px}
-.logo span{color:#f97316}
-.logo-img{width:44px;height:44px}
-main{max-width:760px;margin:50px auto;padding:16px}
-.card{background:#111c33;border:1px solid #1e293b;border-radius:23px;padding:25px;box-shadow:0 10px 40px rgba(0,0,0,.4);margin-bottom:18px}
-.center{text-align:center}
-.big-logo{width:95px;height:95px;margin:auto auto 15px}
-h1{font-size:34px;margin:10px 0;color:#fff}h1 span{color:#f97316}
-p{color:#94a3b8;line-height:1.7}
-input,select{width:100%;padding:17px;border:1px solid #243656;border-radius:13px;font-size:16px;margin:9px 0;outline:none;background:#0f172a;color:#fff;font-family:inherit}
-input:focus,select:focus{border-color:#f97316}
-button{border:0;border-radius:13px;padding:16px;background:#f97316;color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
-button:active{opacity:.8}
-.primary{width:100%}
-.searchrow{display:flex;gap:9px}.searchrow input{flex:1;min-width:0}.searchrow select{max-width:140px}.searchrow button{min-width:85px}
-.badge{display:inline-block;background:#1e293b;color:#fb923c;padding:8px 13px;border-radius:30px;font-size:12px;font-weight:bold}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.link{display:block;text-decoration:none;color:#e2e8f0;background:#0f172a;border:1px solid #1e293b;padding:15px;border-radius:12px;text-align:center}
-.link:hover{border-color:#f97316}
-small{color:#64748b}
-footer{text-align:center;padding:25px;color:#64748b}
-@media(max-width:500px){main{margin:25px auto}h1{font-size:28px}.searchrow{flex-direction:column}.searchrow select,.searchrow button{max-width:none;width:100%}}
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+  body { background: #0f0f0f; color: white; min-height: 100vh; }
+  .container { max-width: 700px; margin: 0 auto; padding: 30px 15px; text-align: center; }
+  .logo { font-size: 42px; font-weight: 900; margin: 30px 0 5px; }
+  .logo span { color: #ff3d00; }
+  .subtitle { color: #aaa; margin-bottom: 30px; }
+  .box { background: #1e1e1e; border-radius: 15px; padding: 20px; margin-bottom: 15px; border: 1px solid #333; }
+  .box h3 { margin-bottom: 12px; font-size: 16px; }
+  input, select { width: 100%; padding: 13px; border-radius: 10px; border: 1px solid #444; background: #111; color: white; font-size: 15px; margin-bottom: 10px; outline: none; }
+  input:focus { border-color: #ff3d00; }
+  button { width: 100%; padding: 13px; border: none; border-radius: 10px; background: #ff3d00; color: white; font-size: 16px; font-weight: bold; cursor: pointer; }
+  button:active { opacity: 0.8; }
+  .home-btn { background: #333; margin-bottom: 10px; }
+  #viewer { width: 100%; height: calc(100vh - 70px); border: none; background: white; display: none; }
+  .topbar { display: none; padding: 10px; background: #1e1e1e; gap: 10px; }
+  .topbar.show { display: flex; }
+  .topbar button { width: auto; padding: 10px 20px; }
+  .note { color: #888; font-size: 12px; margin-top: 15px; line-height: 1.6; }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="logo">
-    <svg class="logo-img" viewBox="0 0 100 100" fill="none">
-      <circle cx="50" cy="50" r="48" fill="#f97316"/>
-      <circle cx="50" cy="50" r="42" fill="#0f172a"/>
-      <path d="M50 22 L58 38 L78 30 L64 44 L74 58 L50 50 L26 58 L36 44 L22 30 L42 38 Z" fill="#fff"/>
-      <path d="M50 52 L50 78 M35 62 L50 70 L65 62" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
-    </svg>
-    PRIME <span>MODE</span>
-  </div>
-  <span class="badge">SCOUT EDITION</span>
-</header>
+<div id="homeView">
+  <div class="container">
+    <div class="logo">PRIME <span>MODE</span></div>
+    <p class="subtitle">ابحث وافتح أي موقع من مكان واحد</p>
 
-<main>
-  <div class="card center">
-    <svg class="big-logo" viewBox="0 0 100 100" fill="none">
-      <circle cx="50" cy="50" r="48" fill="#f97316"/>
-      <circle cx="50" cy="50" r="42" fill="#111c33"/>
-      <path d="M50 18 L60 38 L82 28 L66 45 L78 62 L50 52 L22 62 L34 45 L18 28 L40 38 Z" fill="#fff"/>
-      <path d="M50 54 L50 82 M33 65 L50 74 L67 65" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/>
-    </svg>
-    <span class="badge">YOUR WEB SPACE • PRIME MODE</span>
-    <h1>Prime <span>Mode</span></h1>
-    <p>انطلق بحرية... ابحث وافتح أي موقع من مساحتك الخاصة</p>
-    <form id="searchForm">
-      <div class="searchrow">
-        <input id="search" placeholder="اكتب ما تريد البحث عنه..." required>
-        <select id="engine">
-          <option value="duck">DuckDuckGo</option>
-          <option value="google">Google</option>
-          <option value="bing">Bing</option>
-        </select>
-        <button>بحث ⚔️</button>
-      </div>
-    </form>
-  </div>
-
-  <div class="card">
-    <h3>فتح موقع عبر Prime</h3>
-    <form id="urlForm">
-      <input id="address" placeholder="https://example.com" required>
-      <button class="primary">GO ←</button>
-    </form>
-    <p><small>سيتم فتح الموقع عبر البروكسي بتاعك.</small></p>
-  </div>
-
-  <div class="card">
-    <h3>مواقع سريعة</h3>
-    <div class="grid">
-      <a class="link" href="/proxy?url=https%3A%2F%2Fwww.google.com" target="_blank" rel="noopener">Google</a>
-      <a class="link" href="/proxy?url=https%3A%2F%2Fwww.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a>
-      <a class="link" href="/proxy?url=https%3A%2F%2Fwww.youtube.com" target="_blank" rel="noopener">YouTube</a>
-      <a class="link" href="/proxy?url=https%3A%2F%2Fwww.bing.com" target="_blank" rel="noopener">Bing</a>
+    <div class="box">
+      <h3>🔍 ابحث</h3>
+      <input id="searchInput" type="text" placeholder="اكتب اللي عايز تبحث عنه...">
+      <select id="engineSelect">
+        <option value="duck" selected>DuckDuckGo - Lite (الأسرع)</option>
+        <option value="google">Google (عن طريق Lite)</option>
+        <option value="bing">Bing</option>
+      </select>
+      <button onclick="doSearch()">بحث</button>
     </div>
-  </div>
-</main>
 
-<footer>PRIME MODE © 2026 - SCOUT EDITION</footer>
+    <div class="box">
+      <h3>🌐 افتح موقع</h3>
+      <input id="siteInput" type="text" placeholder="مثال: wikipedia.org">
+      <button onclick="doGo()">GO</button>
+    </div>
+
+    <p class="note">جرب: wikipedia.org - بيشتغل كويس<br>يوتيوب وجوجل وفيسبوك مش بيشتغلوا على البروكسي البسيط</p>
+  </div>
+</div>
+
+<div class="topbar" id="topbar">
+  <button onclick="goHome()">🏠 الرئيسية</button>
+  <button onclick="reloadViewer()">🔄 تحديث</button>
+</div>
+
+<iframe id="viewer"></iframe>
 
 <script>
 const engines = {
-  duck: q => "https://duckduckgo.com/?q=" + encodeURIComponent(q),
-  google: q => "https://www.google.com/search?q=" + encodeURIComponent(q),
+  duck: q => "https://lite.duckduckgo.com/lite/?q=" + encodeURIComponent(q),
+  google: q => "https://lite.duckduckgo.com/lite/?q=" + encodeURIComponent(q),
   bing: q => "https://www.bing.com/search?q=" + encodeURIComponent(q)
 };
-function openViaProxy(targetUrl){
-  window.open("/proxy?url=" + encodeURIComponent(targetUrl), "_blank", "noopener");
-}
-document.getElementById("searchForm").onsubmit = function(e){
-  e.preventDefault();
-  const q = document.getElementById("search").value.trim();
-  const eng = document.getElementById("engine").value;
-  if(q) openViaProxy(engines[eng](q));
-};
-document.getElementById("urlForm").onsubmit = function(e){
-  e.preventDefault();
-  let url = document.getElementById("address").value.trim();
-  if(!/^https?:\/\//i.test(url)) url = "https://" + url;
-  try{
-    const parsed = new URL(url);
-    if(!["http:","https:"].includes(parsed.protocol)) throw new Error();
-    openViaProxy(parsed.href);
-  }catch{ alert("عنوان الموقع غير صحيح"); }
-};
-</script>
-</body>
-</html>
+
+const searchInput
