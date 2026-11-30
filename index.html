@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime Mode</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+  body { background: #0f0f0f; color: white; min-height: 100vh; }
+  .container { max-width: 700px; margin: 0 auto; padding: 30px 15px; text-align: center; }
+  .logo { font-size: 42px; font-weight: 900; margin: 30px 0 5px; }
+  .logo span { color: #ff3d00; }
+  .subtitle { color: #aaa; margin-bottom: 30px; }
+  .box { background: #1e1e1e; border-radius: 15px; padding: 20px; margin-bottom: 15px; border: 1px solid #333; }
+  .box h3 { margin-bottom: 12px; font-size: 16px; }
+  input, select { width: 100%; padding: 13px; border-radius: 10px; border: 1px solid #444; background: #111; color: white; font-size: 15px; margin-bottom: 10px; outline: none; }
+  input:focus { border-color: #ff3d00; }
+  button { width: 100%; padding: 13px; border: none; border-radius: 10px; background: #ff3d00; color: white; font-size: 16px; font-weight: bold; cursor: pointer; }
+  button:active { opacity: 0.8; }
+  .home-btn { background: #333; margin-bottom: 10px; }
+  #viewer { width: 100%; height: calc(100vh - 70px); border: none; background: white; display: none; }
+  .topbar { display: none; padding: 10px; background: #1e1e1e; gap: 10px; }
+  .topbar.show { display: flex; }
+  .topbar button { width: auto; padding: 10px 20px; }
+  .note { color: #888; font-size: 12px; margin-top: 15px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<div id="homeView">
+  <div class="container">
+    <div class="logo">PRIME <span>MODE</span></div>
+    <p class="subtitle">ابحث وافتح أي موقع من مكان واحد</p>
+
+    <div class="box">
+      <h3>🔍 ابحث</h3>
+      <input id="searchInput" type="text" placeholder="اكتب اللي عايز تبحث عنه...">
+      <select id="engineSelect">
+        <option value="bing" selected>Bing - بيشتغل أحسن واحد</option>
+        <option value="duck">DuckDuckGo - HTML</option>
+        <option value="google">Brave Search</option>
+      </select>
+      <button onclick="doSearch()">بحث</button>
+    </div>
+
+    <div class="box">
+      <h3>🌐 افتح موقع</h3>
+      <input id="siteInput" type="text" placeholder="مثال: wikipedia.org">
+      <button onclick="doGo()">GO</button>
+    </div>
+
+    <p class="note">جرب: wikipedia.org - بيشتغل كويس<br>يوتيوب وجوجل وفيسبوك مش بيشتغلوا على البروكسي البسيط</p>
+  </div>
+</div>
+
+<div class="topbar" id="topbar">
+  <button onclick="goHome()">🏠 الرئيسية</button>
+  <button onclick="reloadViewer()">🔄 تحديث</button>
+</div>
+
+<iframe id="viewer"></iframe>
+
+<script>
+const engines = {
+  duck: q => "https://html.duckduckgo.com/html/?q=" + encodeURIComponent(q),
+  google: q => "https://search.brave.com/search?q=" + encodeURIComponent(q),
+  bing: q => "https://www.bing.com/search?q=" + encodeURIComponent(q)
+};
+
+const searchInput = document.getElementById('searchInput');
+const siteInput = document.getElementById('siteInput');
+const engineSelect = document.getElementById('engineSelect');
+const viewer = document.getElementById('viewer');
+const homeView = document.getElementById('homeView');
+const topbar = document.getElementById('topbar');
+
+function doSearch() {
+  const q = searchInput.value.trim();
+  if (!q) return alert('اكتب حاجة تبحث عنها الاول');
+  const engine = engineSelect ? engineSelect.value : 'bing';
+  const url = engines[engine](q);
+  openInProxy(url);
+}
+
+function doGo() {
+  let url = siteInput.value.trim();
+  if (!url) return alert('اكتب لينك الموقع الاول');
+  if (!url.startsWith('http://') && !url.startsWith('https://')) {
+    url = 'https://' + url;
+  }
+  openInProxy(url);
+}
+
+function openInProxy(url) {
+  const proxyUrl = '/proxy?url=' + encodeURIComponent(url);
+  viewer.src = proxyUrl;
+  viewer.style.display = 'block';
+  homeView.style.display = 'none';
+  topbar.classList.add('show');
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  viewer.src = '';
+  viewer.style.display = 'none';
+  homeView.style.display = 'block';
+  topbar.classList.remove('show');
+}
+
+function reloadViewer() {
+  viewer.src = viewer.src;
+}
+
+if (searchInput) {
+  searchInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doSearch();
+  });
+}
+
+if (siteInput) {
+  siteInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doGo();
+  });
+}
+</script>
+
+</body>
+</html>
